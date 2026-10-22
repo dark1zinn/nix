@@ -74,6 +74,7 @@
         obsidian
         yazi
         gh
+        proton-vpn
         tmux
         kew
         nnn

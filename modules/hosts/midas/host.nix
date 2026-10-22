@@ -70,6 +70,7 @@
     services = {
       flatpak.enable = true;
       udisks2.enable = true;
+      resolved.enable = true;
     };
 
     security = {
