@@ -76,13 +76,14 @@
         gh
         proton-vpn
         tmux
-        kew
-        nnn
+        # kew
+        # nnn
         lazydocker
         lazygit
         fastfetch
         labymod-launcher
-        kdePackages.dolphin
+        parsec-bin
+        kdePackages.dolphin # Must replace for a better one later
       ];
 
       home.pointerCursor = {
