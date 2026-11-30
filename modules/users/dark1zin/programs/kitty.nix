@@ -13,10 +13,7 @@
       hmConfig = config;
       assetsRoot = "${hmConfig.home.homeDirectory}/nixos/modules/users/dark1zin/assets";
     in {
-      programs.kitty = {
-        enable = true;
-        shellIntegration.enableBashIntegration = true;
-      };
+      programs.kitty.enable = true;
 
       xdg.configFile."kitty/kitty.conf".source = lib.mkForce (
         hmConfig.lib.file.mkOutOfStoreSymlink "${assetsRoot}/kitty/kitty.conf"
