@@ -5,7 +5,6 @@
     ...
   }: {
     services.power-profiles-daemon.enable = true;
-    powerManagement.powertop.enable = true;
 
     services.udev.extraRules = ''
       ACTION=="add", SUBSYSTEM=="usb", ATTR{bInterfaceClass}=="03", ATTR{power/autosuspend}="-1"
