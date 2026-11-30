@@ -3,7 +3,11 @@
   self,
   ...
 }: {
-  flake.nixosModules.midas = {pkgs, ...}: {
+  flake.nixosModules.midas = {
+    pkgs,
+    config,
+    ...
+  }: {
     imports = [
       self.nixosModules.base
 
@@ -64,6 +68,9 @@
       docker.enable = true;
     };
 
+    # Manage system VMs without root or polkit prompts.
+    users.users.${config.preferences.user.name}.extraGroups = ["libvirtd"];
+
     hardware = {
       cpu.amd.updateMicrocode = true;
       graphics.extraPackages = with pkgs; [mesa vulkan-tools];
@@ -92,6 +99,7 @@
         # Installs and loads v4l2loopback for the OBS virtual camera.
         enableVirtualCamera = true;
       };
+      virt-manager.enable = true;
     };
 
     nix.gc = {
