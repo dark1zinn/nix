@@ -45,7 +45,7 @@
         "pcie_aspm=off"
         "iommu=soft"
       ];
-      kernelModules = ["coretemp" "cpuid" "v4l2loopback"];
+      kernelModules = ["coretemp" "cpuid"];
       binfmt.emulatedSystems = ["aarch64-linux"];
     };
 
@@ -88,7 +88,11 @@
     programs = {
       appimage.enable = true;
       appimage.binfmt = true;
-      obs-studio.enable = true;
+      obs-studio = {
+        enable = true;
+        # Installs and loads v4l2loopback for the OBS virtual camera.
+        enableVirtualCamera = true;
+      };
     };
 
     nix.gc = {
