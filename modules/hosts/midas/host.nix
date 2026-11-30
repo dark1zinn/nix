@@ -53,7 +53,11 @@
       hostName = "midas";
       networkmanager.enable = true;
       wireless.enable = true;
-      firewall.enable = false;
+      firewall = {
+        enable = true;
+        # Keep "loose": strict filtering drops ProtonVPN/WireGuard return traffic.
+        checkReversePath = "loose";
+      };
     };
 
     virtualisation = {
@@ -69,7 +73,11 @@
     services = {
       flatpak.enable = true;
       udisks2.enable = true;
-      resolved.enable = true;
+      resolved = {
+        enable = true;
+        # Do not answer LLMNR on untrusted networks.
+        settings.Resolve.LLMNR = false;
+      };
     };
 
     security = {
