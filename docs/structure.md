@@ -65,8 +65,8 @@ Hardware and system-level capabilities. A host picks what it needs in `host.nix`
 | `bluetooth` | Bluetooth service and rfkill unblock |
 | `graphics` | Mesa, 32-bit graphics |
 | `wayland` | XWayland, home-manager package |
-| `amd` | AMDGPU drivers, LACT |
-| `power` | power-profiles, USB autosuspend rules, LACT profile watcher |
+| `amd` | AMDGPU drivers, LACT, LACT profile watcher |
+| `power` | power-profiles, USB autosuspend rules |
 | `portals` | xdg-desktop-portals |
 | `gaming` | Steam, GameMode, Gamescope, Heroic, etc. |
 
