@@ -1,6 +1,5 @@
 {...}: {
   flake.nixosModules.dark1zin-kitty = {
-    pkgs,
     lib,
     config,
     ...
@@ -8,8 +7,6 @@
     userName = config.preferences.user.name;
     inherit (config.preferences.user) assetsRoot;
   in {
-    environment.systemPackages = [pkgs.kitty];
-
     home-manager.users.${userName} = {config, ...}: let
       hmConfig = config;
     in {

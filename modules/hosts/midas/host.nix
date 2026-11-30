@@ -24,7 +24,6 @@
 
     environment.systemPackages = with pkgs; [
       btop
-      helix
       libsecret # For secret management in keyring
     ];
 
