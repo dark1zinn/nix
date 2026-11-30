@@ -39,15 +39,7 @@
       supportedFilesystems.ntfs = true;
       plymouth.enable = true;
 
-      kernelParams = [
-        "quiet"
-        "usbcore.autosuspend=-1"
-        "usbcore.use_both_schemes=y"
-        "usbcore.initial_descriptor_timeout=5000"
-        "xhci_hcd.quirks=270336"
-        "pcie_aspm=off"
-        "iommu=soft"
-      ];
+      kernelParams = ["quiet"];
       kernelModules = ["k10temp" "cpuid"];
       binfmt.emulatedSystems = ["aarch64-linux"];
     };
