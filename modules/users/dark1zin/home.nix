@@ -1,4 +1,4 @@
-{inputs, ...}: {
+{...}: {
   flake.nixosModules.dark1zin-home = {
     pkgs,
     lib,
@@ -46,33 +46,6 @@
       home.homeDirectory = "/home/${userName}";
       home.stateVersion = "25.11";
 
-      home.activation.backupExistingConfigs = inputs.home-manager.lib.hm.dag.entryBefore ["writeBoundary"] ''
-        backup_dir="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
-        files_to_backup=(
-          "$HOME/.Xresources"
-          "$HOME/.local/share/icons/default/index.theme"
-          "$HOME/.config/gtk-4.0/settings.ini"
-          "$HOME/.config/gtk-4.0/gtk.css"
-          "$HOME/.config/gtk-4.0/colors.css"
-          "$HOME/.config/gtk-4.0/dank-colors.css"
-          "$HOME/.config/gtk-4.0/window_decorations.css"
-          "$HOME/.config/gtk-3.0/settings.ini"
-          "$HOME/.config/gtk-3.0/gtk.css"
-          "$HOME/.config/gtk-3.0/colors.css"
-          "$HOME/.config/gtk-3.0/dank-colors.css"
-          "$HOME/.config/gtk-3.0/window_decorations.css"
-          "$HOME/.gtkrc-2.0"
-        )
-
-        for file in "''${files_to_backup[@]}"; do
-          if [[ -f "$file" && ! -L "$file" ]]; then
-            $DRY_RUN_CMD mkdir -p "$backup_dir/$(dirname "''${file#$HOME/}")"
-            $DRY_RUN_CMD mv -v "$file" "$backup_dir/''${file#$HOME/}"
-            echo "Backed up $file to $backup_dir"
-          fi
-        done
-      '';
-
       xdg.configFile."nixpkgs/config.nix".source =
         hmConfig.lib.file.mkOutOfStoreSymlink "${assetsRoot}/nixpkgs/config.nix";
       
@@ -116,9 +89,6 @@
           fi
         '';
       };
-
-      xsession.profileExtra =
-        ''${lib.getExe pkgs.xrdb} -merge "$HOME/.Xresources"'';
     };
   };
 }

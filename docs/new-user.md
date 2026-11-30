@@ -149,4 +149,4 @@ sudo nixos-rebuild switch --flake ~/nixos/#<host>
 - Copy `modules/users/dark1zin/` as a starting point.
 - Keep desktop shell / compositor configs in `programs/` (e.g. `niri.nix`, `dux-shell.nix`) so they can be swapped without touching other modules.
 - Use `assets/` for static files (wallpapers, CSS) referenced via `xdg.configFile` or `home.file`.
-- If Home Manager fails on existing dotfiles, set `home-manager.backupFileExtension` or extend the backup activation in `home.nix`.
+- If Home Manager fails on existing dotfiles, it backs them up with `home-manager.backupFileExtension` (`hm-bak`); remove stale `*.hm-bak` files if a backup already exists.
