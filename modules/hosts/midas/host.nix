@@ -52,7 +52,6 @@
     networking = {
       hostName = "midas";
       networkmanager.enable = true;
-      wireless.enable = true;
       firewall = {
         enable = true;
         # Keep "loose": strict filtering drops ProtonVPN/WireGuard return traffic.
