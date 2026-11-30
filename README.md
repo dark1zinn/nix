@@ -20,7 +20,8 @@ modules/
 ## Rebuild
 
 ```bash
-sudo nixos-rebuild switch --flake ~/nixos/#midas
+nh os switch   # alias: buildnix
+# or: sudo nixos-rebuild switch --flake ~/nixos/#midas
 ```
 
 If the switch is blocked by a **dbus-implementation** inhibitor (`dbus -> broker`), the running system still uses classic D-Bus while the new config uses [dbus-broker](https://github.com/bus1/dbus-broker) (now the nixpkgs default). That migration is unsafe to apply live — use boot + reboot instead:

@@ -1,6 +1,7 @@
 {
   inputs,
   pkgs,
+  config,
   ...
 }: {
   imports = [
@@ -30,6 +31,12 @@
     ];
   };
   programs.nix-ld.enable = true;
+
+  # Rebuild helper: `nh os switch` shows a diff and uses this checkout.
+  programs.nh = {
+    enable = true;
+    flake = config.preferences.flakePath;
+  };
 
   # System builds (nixos-rebuild, environment.systemPackages, HM useGlobalPkgs).
   nixpkgs.config.allowUnfree = true;

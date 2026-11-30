@@ -73,7 +73,6 @@
     hardware = {
       # Realtek RTL8822CE Wi-Fi/Bluetooth and AMD microcode/GPU firmware.
       enableRedistributableFirmware = true;
-      cpu.amd.updateMicrocode = true;
       graphics.extraPackages = with pkgs; [mesa vulkan-tools];
     };
 
@@ -90,7 +89,6 @@
     };
 
     security = {
-      rtkit.enable = true;
       sudo.wheelNeedsPassword = true;
     };
 

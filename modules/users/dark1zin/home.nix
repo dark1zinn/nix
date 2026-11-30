@@ -33,9 +33,8 @@
     };
 
     programs.bash.shellAliases = {
-      # This 'buidlnix' is a poor alias since it constraints its exectution for a specific folder and host
-      # Must be improved later
-      buildnix = "sudo nixos-rebuild switch --flake ~/nixos#midas";
+      # nh picks the flake from programs.nh.flake and the host from the hostname.
+      buildnix = "nh os switch";
       lg = "lazygit";
     };
 
