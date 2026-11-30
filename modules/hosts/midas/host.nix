@@ -80,6 +80,14 @@
         # Do not answer LLMNR on untrusted networks.
         settings.Resolve.LLMNR = false;
       };
+
+      # Lenovo conservation mode: stop charging around 60% to preserve the
+      # battery. charge_types comes from ideapad_acpi, which may bind after
+      # BAT0 appears, so apply it on whichever event comes last.
+      udev.extraRules = ''
+        ACTION=="add", SUBSYSTEM=="power_supply", KERNEL=="BAT0", TEST=="charge_types", ATTR{charge_types}="Long_Life"
+        ACTION=="bind", SUBSYSTEM=="platform", DRIVER=="ideapad_acpi", RUN+="${pkgs.runtimeShell} -c 'echo Long_Life > /sys/class/power_supply/BAT0/charge_types || true'"
+      '';
     };
 
     security = {
