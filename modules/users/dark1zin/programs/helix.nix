@@ -5,12 +5,12 @@
     ...
   }: let
     userName = config.preferences.user.name;
+    inherit (config.preferences.user) assetsRoot;
   in {
     environment.systemPackages = [pkgs.helix];
 
     home-manager.users.${userName} = {config, ...}: let
       hmConfig = config;
-      assetsRoot = "${hmConfig.home.homeDirectory}/nixos/modules/users/dark1zin/assets";
     in {
       programs.helix = {
         enable = true;

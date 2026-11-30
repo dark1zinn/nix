@@ -6,6 +6,7 @@
     ...
   }: let
     userName = config.preferences.user.name;
+    inherit (config.preferences.user) assetsRoot;
   in {
     home-manager.useGlobalPkgs = true;
     home-manager.useUserPackages = true;
@@ -30,8 +31,6 @@
 
     home-manager.users.${userName} = {config, ...}: let
       hmConfig = config;
-      # Keep this a string: flake-relative Nix paths are copied into the store.
-      assetsRoot = "${hmConfig.home.homeDirectory}/nixos/modules/users/dark1zin/assets";
     in {
       home.username = userName;
       home.homeDirectory = "/home/${userName}";

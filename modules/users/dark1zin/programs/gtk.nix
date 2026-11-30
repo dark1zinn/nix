@@ -15,6 +15,7 @@
     icon-theme-name = "macOS";
 
     userName = config.preferences.user.name;
+    inherit (config.preferences.user) assetsRoot;
 
     # Material-style GTK color overrides (Matugen + Breeze palette).
     # Managed here so theming works with or without a desktop shell module.
@@ -71,7 +72,6 @@
 
     home-manager.users.${userName} = {config, ...}: let
       hmConfig = config;
-      assetsRoot = "${hmConfig.home.homeDirectory}/nixos/modules/users/dark1zin/assets";
     in {
       gtk = {
         enable = true;
