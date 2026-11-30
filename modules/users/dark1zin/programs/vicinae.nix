@@ -1,14 +1,15 @@
 {...}: {
-  flake.nixosModules.dark1zin-vicinae = {
-    pkgs,
-    config,
-    ...
-  }: {
-    environment.systemPackages = [pkgs.vicinae];
-
+  flake.nixosModules.dark1zin-vicinae = {config, ...}: {
     home-manager.users.${config.preferences.user.name} = {
-      programs.vicinae.settings = {
-        theme.name = "catppuccin-mocha";
+      programs.vicinae = {
+        enable = true;
+        # Start the Vicinae server with the graphical session.
+        systemd.enable = true;
+        # Keep settings.json writable by Vicinae; declared keys apply as overrides.
+        mutableSettings = true;
+        settings = {
+          theme.name = "catppuccin-mocha";
+        };
       };
     };
   };
