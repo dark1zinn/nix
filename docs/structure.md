@@ -66,7 +66,7 @@ Hardware and system-level capabilities. A host picks what it needs in `host.nix`
 | `graphics` | Mesa, 32-bit graphics, firmware |
 | `wayland` | XWayland, home-manager package |
 | `amd` | AMDGPU drivers, LACT |
-| `power` | thermald, powertop, power-profiles, USB autosuspend rules |
+| `power` | powertop, power-profiles, USB autosuspend rules |
 | `portals` | xdg-desktop-portals |
 | `gaming` | Steam, GameMode, Gamescope, Heroic, etc. |
 
