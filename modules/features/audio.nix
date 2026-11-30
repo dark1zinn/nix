@@ -9,7 +9,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
       wireplumber.enable = true;
 
       # PipeWire 1.6+ resolves LADSPA plugins by name via LADSPA_PATH, not full paths.
