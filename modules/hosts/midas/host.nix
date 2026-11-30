@@ -90,6 +90,14 @@
       '';
     };
 
+    # Compressed swap in RAM, preferred over the NVMe swap partition
+    # (default priority 5 > -2), which remains as a fallback.
+    zramSwap = {
+      enable = true;
+      algorithm = "zstd";
+      memoryPercent = 50;
+    };
+
     security = {
       sudo.wheelNeedsPassword = true;
     };
