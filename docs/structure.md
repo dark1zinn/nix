@@ -118,7 +118,7 @@ imports = [
 
 ```nix
 # self.nixosModules.dark1zin-niri
-# self.nixosModules.dark1zin-dms-shell
+# self.nixosModules.dark1zin-dux-shell
 self.nixosModules.dark1zin-noctalia
 ```
 

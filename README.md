@@ -14,7 +14,7 @@ modules/
 └── users/<name>/   # Per-user config
     ├── default.nix # User entry — plug/unplug programs here
     ├── home.nix    # Home Manager core
-    └── programs/   # Apps with personal configs (git, niri, dms-shell, …)
+    └── programs/   # Apps with personal configs (git, niri, dux-shell, …)
 ```
 
 ## Rebuild
@@ -49,7 +49,7 @@ imports = [
 ```nix
 imports = [
   self.nixosModules.dark1zin-niri
-  self.nixosModules.dark1zin-dms-shell
+  self.nixosModules.dark1zin-dux-shell
   # self.nixosModules.dark1zin-noctalia  # swap compositor
 ];
 ```

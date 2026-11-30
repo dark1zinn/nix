@@ -1,6 +1,6 @@
 {...}: {
-  flake.nixosModules.dark1zin-dms-shell = {config, ...}: {
-    programs.dms-shell = {
+  flake.nixosModules.dark1zin-dux-shell = {config, ...}: {
+    programs.dux-shell = {
       enable = true;
       systemd = {
         enable = true;
@@ -8,7 +8,7 @@
       };
     };
 
-    services.displayManager.dms-greeter = {
+    services.displayManager.dux-greeter = {
       enable = true;
       compositor.name = "niri";
       configHome = "/home/${config.preferences.user.name}";
