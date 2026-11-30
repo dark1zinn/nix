@@ -45,7 +45,7 @@
         "pcie_aspm=off"
         "iommu=soft"
       ];
-      kernelModules = ["coretemp" "cpuid"];
+      kernelModules = ["k10temp" "cpuid"];
       binfmt.emulatedSystems = ["aarch64-linux"];
     };
 
