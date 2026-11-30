@@ -1,7 +1,6 @@
 {...}: {
   flake.nixosModules.bluetooth = {pkgs, ...}: {
     hardware = {
-      enableAllFirmware = true;
       bluetooth = {
         enable = true;
         powerOnBoot = true;
@@ -16,8 +15,6 @@
         };
       };
     };
-
-    boot.kernelModules = ["btusb"];
 
     # IdeaPad laptops often leave hci0 soft-blocked at boot despite powerOnBoot.
     systemd.services.bluetooth-rfkill-unblock = {

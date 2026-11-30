@@ -62,8 +62,8 @@ Hardware and system-level capabilities. A host picks what it needs in `host.nix`
 | Module | Purpose |
 |--------|---------|
 | `audio` | Pipewire, RNNoise denoising |
-| `bluetooth` | Bluetooth firmware and service |
-| `graphics` | Mesa, 32-bit graphics, firmware |
+| `bluetooth` | Bluetooth service and rfkill unblock |
+| `graphics` | Mesa, 32-bit graphics |
 | `wayland` | XWayland, home-manager package |
 | `amd` | AMDGPU drivers, LACT |
 | `power` | power-profiles, USB autosuspend rules, LACT profile watcher |
