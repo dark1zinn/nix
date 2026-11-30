@@ -77,6 +77,8 @@
     };
 
     services = {
+      # Touchpad/input quirks; no longer implied by the X server.
+      libinput.enable = true;
       flatpak.enable = true;
       udisks2.enable = true;
       resolved = {

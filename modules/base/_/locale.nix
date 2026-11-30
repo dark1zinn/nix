@@ -14,12 +14,11 @@
     LC_TIME = "pt_BR.UTF-8";
   };
 
-  services.xserver = {
-    enable = true;
-    xkb = {
-      layout = "br";
-      variant = "";
-    };
+  # Keyboard layout source of truth; the X.Org server itself is not needed
+  # under Wayland (X apps run through XWayland).
+  services.xserver.xkb = {
+    layout = "br";
+    variant = "";
   };
 
   console.keyMap = "br-abnt2";
