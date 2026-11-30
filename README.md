@@ -50,7 +50,7 @@ imports = [
 imports = [
   self.nixosModules.dark1zin-niri
   self.nixosModules.dark1zin-dux-shell
-  # self.nixosModules.dark1zin-noctalia  # swap compositor
+  # self.nixosModules.dark1zin-gtk  # comment out to unplug a program
 ];
 ```
 

@@ -114,17 +114,16 @@ imports = [
 ];
 ```
 
-**Swap Niri for Noctalia** — edit `modules/users/dark1zin/default.nix`:
+**Disable a user program** — edit `modules/users/dark1zin/default.nix`:
 
 ```nix
-# self.nixosModules.dark1zin-niri
-# self.nixosModules.dark1zin-dux-shell
-self.nixosModules.dark1zin-noctalia
+self.nixosModules.dark1zin-niri
+# self.nixosModules.dark1zin-gtk
 ```
 
 ## Flake inputs
 
-Program-specific inputs (e.g. `niri`, `zen-browser`, `dank-material-shell`) are declared in `flake.nix`. Modules that need them access `inputs` via `specialArgs` on `nixosSystem`.
+Program-specific inputs (e.g. `helium-browser`, `llm-agents`) are declared in `flake.nix`. Modules that need them access `inputs` via `specialArgs` on `nixosSystem`.
 
 ## Validation
 
