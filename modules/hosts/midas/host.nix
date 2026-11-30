@@ -39,6 +39,8 @@
       supportedFilesystems.ntfs = true;
       plymouth.enable = true;
 
+      # Latest stable series; follows new majors on flake updates so it never sits on an EOL branch.
+      kernelPackages = pkgs.linuxPackages_latest;
       kernelParams = ["quiet"];
       kernelModules = ["k10temp" "cpuid"];
       binfmt.emulatedSystems = ["aarch64-linux"];
