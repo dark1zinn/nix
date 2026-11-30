@@ -98,6 +98,13 @@
       memoryPercent = 50;
     };
 
+    # sched_ext: run the latency/power-aware scx_lavd BPF scheduler
+    # (switch at runtime with `scxctl`; the kernel falls back to EEVDF on errors).
+    services.scx-loader = {
+      enable = true;
+      config.default_sched = "scx_lavd";
+    };
+
     security = {
       sudo.wheelNeedsPassword = true;
     };
