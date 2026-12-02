@@ -38,6 +38,8 @@
       lg = "lazygit";
     };
 
+    services.tailscale.enable = true;
+
     home-manager.users.${userName} = {config, ...}: let
       hmConfig = config;
     in {
@@ -56,6 +58,7 @@
         yazi
         gh
         proton-vpn
+        trayscale
         tmux
         # kew
         # nnn
