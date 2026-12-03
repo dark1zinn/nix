@@ -88,6 +88,17 @@
         ACTION=="add", SUBSYSTEM=="power_supply", KERNEL=="BAT0", TEST=="charge_types", ATTR{charge_types}="Long_Life"
         ACTION=="bind", SUBSYSTEM=="platform", DRIVER=="ideapad_acpi", RUN+="${pkgs.runtimeShell} -c 'echo Long_Life > /sys/class/power_supply/BAT0/charge_types || true'"
       '';
+
+      # Weekly TRIM for the NVMe and SATA SSDs (NixOS default, kept explicit).
+      fstrim.enable = true;
+
+      # SMART monitoring of all disks: short self-test daily at 02:00, long
+      # self-test on Sundays at 03:00. Warnings go to the journal and wall.
+      smartd = {
+        enable = true;
+        defaults.autodetected = "-a -o on -s (S/../.././02|L/../../7/03)";
+        notifications.wall.enable = true;
+      };
     };
 
     # Compressed swap in RAM, preferred over the NVMe swap partition
