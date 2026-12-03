@@ -25,6 +25,7 @@
     environment.systemPackages = with pkgs; [
       btop
       libsecret # For secret management in keyring
+      docker-compose # Compose provider for `docker compose` / `podman compose`
     ];
 
     programs.corectrl.enable = true;
@@ -58,8 +59,19 @@
 
     virtualisation = {
       libvirtd.enable = true;
-      docker.enable = true;
+      # Rootless container engine; `docker` is an alias to podman and each
+      # user gets a Docker-API socket at $XDG_RUNTIME_DIR/podman/podman.sock.
+      podman = {
+        enable = true;
+        dockerCompat = true;
+      };
     };
+
+    # Docker-API clients (lazydocker, docker-compose, testcontainers) talk to
+    # the per-user podman socket.
+    environment.extraInit = ''
+      export DOCKER_HOST="unix://''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/podman/podman.sock"
+    '';
 
     # Manage system VMs without root or polkit prompts.
     users.users.${config.preferences.user.name}.extraGroups = ["libvirtd"];
