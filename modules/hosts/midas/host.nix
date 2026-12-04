@@ -65,6 +65,8 @@
         enable = true;
         dockerCompat = true;
       };
+      # docker-compose is the intended provider; skip podman's per-call notice.
+      containers.containersConf.settings.engine.compose_warning_logs = false;
     };
 
     # Docker-API clients (lazydocker, docker-compose, testcontainers) talk to
