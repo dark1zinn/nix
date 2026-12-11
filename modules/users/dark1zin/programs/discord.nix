@@ -2,6 +2,8 @@
   flake.nixosModules.dark1zin-discord = {pkgs, ...}: let
     # PipeWire capturer is required for Wayland screen sharing in Electron apps.
     pipewireCapturerFlags = "--enable-features=WebRTCPipeWireCapturer";
+    # Vesktop only: keeps WebRTC on the default route so voice and screenshare
+    # work over ProtonVPN. The official client uses its own voice engine.
     webRtcIpHandlingPolicy = "default_public_and_private_interfaces";
 
     wrapElectronApp = pkg:
@@ -9,8 +11,11 @@
         inherit (pkg) name meta;
         paths = [pkg];
         nativeBuildInputs = [pkgs.makeWrapper];
+        # Wrap every binary: Discord's desktop entry runs `Discord`, not `discord`.
         postBuild = ''
-          wrapProgram $out/bin/${pkg.pname} --add-flags "${pipewireCapturerFlags}"
+          for bin in $out/bin/*; do
+            wrapProgram "$bin" --add-flags "${pipewireCapturerFlags}"
+          done
         '';
       };
   in {
@@ -45,8 +50,10 @@
     ];
 
     environment.systemPackages = [
-      (wrapElectronApp pkgs.vesktop)
-      # (wrapElectronApp (pkgs.discord.override {withVencord = true;}))
+      (wrapElectronApp (pkgs.discord.override {withVencord = true;}))
+      # Vesktop with the ProtonVPN WebRTC fix (overlay above); swap back if
+      # the official client misbehaves on the VPN.
+      # (wrapElectronApp pkgs.vesktop)
     ];
   };
 }
