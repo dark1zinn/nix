@@ -51,6 +51,8 @@
           '';
         });
         Restart = "always";
+        # Back off instead of spinning if gdbus or lact keeps failing.
+        RestartSec = 5;
         User = "root";
       };
       wantedBy = ["multi-user.target"];
