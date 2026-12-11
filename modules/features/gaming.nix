@@ -17,7 +17,5 @@
 
     # /dev/ntsync: kernel NT sync primitives used by recent Wine/Proton.
     boot.kernelModules = ["ntsync"];
-
-    services.zerotierone.enable = true;
   };
 }
