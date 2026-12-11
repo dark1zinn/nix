@@ -45,6 +45,8 @@
     in {
       home.username = userName;
       home.homeDirectory = "/home/${userName}";
+      # Independent of system.stateVersion. 25.05 vs 25.11 only differs for
+      # Darwin modules, so it is left as is rather than changed back.
       home.stateVersion = "25.11";
 
       xdg.configFile."nixpkgs/config.nix".source =

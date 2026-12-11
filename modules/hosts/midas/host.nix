@@ -152,6 +152,9 @@
     };
     nix.settings.auto-optimise-store = true;
 
+    # Release this host was installed with (Nov 2025). Not an upgrade knob: it
+    # pins stateful defaults. Moving to 25.11 currently changes nothing here
+    # (only gates PostgreSQL, Odoo, Nebula, Transmission, Nextcloud).
     system.stateVersion = "25.05";
   };
 }
