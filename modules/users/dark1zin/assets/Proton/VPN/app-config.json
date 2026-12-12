@@ -1,0 +1,8 @@
+{
+    "tray_pinned_servers": [
+        "US-FREE#46",
+        "MX-FREE#11"
+    ],
+    "connect_at_app_startup": null,
+    "start_app_minimized": true
+}

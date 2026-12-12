@@ -49,11 +49,18 @@
       # Darwin modules, so it is left as is rather than changed back.
       home.stateVersion = "25.11";
 
-      xdg.configFile."nixpkgs/config.nix".source =
-        hmConfig.lib.file.mkOutOfStoreSymlink "${assetsRoot}/nixpkgs/config.nix";
-      
-      xdg.configFile."tmux/tmux.conf".source =
-        hmConfig.lib.file.mkOutOfStoreSymlink "${assetsRoot}/tmux/tmux.conf";
+      xdg.configFile =
+        {
+          "nixpkgs/config.nix".source =
+            hmConfig.lib.file.mkOutOfStoreSymlink "${assetsRoot}/nixpkgs/config.nix";
+          "tmux/tmux.conf".source =
+            hmConfig.lib.file.mkOutOfStoreSymlink "${assetsRoot}/tmux/tmux.conf";
+        }
+        # App configs tracked in assets, linked as whole folders so apps that
+        # save by replacing files still write into the repo.
+        // lib.genAttrs ["gh" "Proton"] (name: {
+          source = hmConfig.lib.file.mkOutOfStoreSymlink "${assetsRoot}/${name}";
+        });
 
       home.packages = with pkgs; [
         obsidian
