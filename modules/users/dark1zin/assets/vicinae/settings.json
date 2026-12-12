@@ -16,6 +16,11 @@
    "tray": {
       "enabled": false
    },
+   "font": {
+      "normal": {
+         "size": 10.5
+      }
+   },
    "theme": {
       "light": {
          "name": "catppuccin-mocha"
@@ -25,7 +30,7 @@
       }
    },
    "launcher_window": {
-      "opacity": 0.3,
+      "opacity": 0.45,
       "compact_mode": {
          "enabled": false
       }
