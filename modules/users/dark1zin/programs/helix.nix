@@ -17,11 +17,8 @@
         defaultEditor = true;
       };
 
-      xdg.configFile."helix" = {
-        source = hmConfig.lib.file.mkOutOfStoreSymlink "${assetsRoot}/helix";
-        force = true;
-        recursive = true;
-      };
+      xdg.configFile."helix".source =
+        hmConfig.lib.file.mkOutOfStoreSymlink "${assetsRoot}/helix";
     };
   };
 }
