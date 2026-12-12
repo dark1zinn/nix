@@ -1,0 +1,82 @@
+// DMS Window Rules - Managed by Dux Modular Shell
+// Do not edit manually - changes may be overwritten
+
+// @id=dms-floating-windows @name=DMS Floating Windows
+window-rule {
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    open-floating true
+}
+
+// @id=wr_1792892487226120279 @name=steam
+window-rule {
+    match app-id="^steam$" title="Friends List"
+    open-floating true
+    open-focused true
+    default-column-width { fixed 300; }
+    default-window-height { fixed 600; }
+    min-width 200
+    max-width 600
+    min-height 200
+    max-height 700
+}
+
+// @id=wr_1792892644100402228 @name=steam
+window-rule {
+    match app-id="^steam$" title="Steam Settings"
+    open-floating true
+    open-focused true
+    default-column-width { fixed 900; }
+    default-window-height { fixed 800; }
+    background-effect {
+        xray false
+    }
+}
+
+// @id=wr_1796251305041281430 @name=dev.deedles.Trayscale
+window-rule {
+    match app-id="^dev.deedles.Trayscale$"
+    open-floating true
+    open-focused true
+    default-column-width { fixed 700; }
+    default-window-height { fixed 600; }
+}
+
+// @id=wr_1796270330977552143 @name=dev.duxlabs.shell
+window-rule {
+    match app-id="^dev.duxlabs.shell$"
+}
+
+// @id=wr_1796400097984418872 @name=vlc
+window-rule {
+    match app-id="^vlc$" title="vlc"
+    open-floating true
+    default-column-width { fixed 1600; }
+    default-window-height { fixed 900; }
+}
+
+// @id=wr_1796400169148973259 @name=vlc
+window-rule {
+    match app-id="^vlc$" title="^*VLC media player"
+    open-floating true
+    default-column-width { fixed 1600; }
+    default-window-height { fixed 900; }
+}
+
+// @id=wr_1796406819631366633 @name=vicinae
+window-rule {
+    match app-id="^vicinae$" title="Vicinae Settings"
+    open-floating true
+    open-focused true
+    default-column-width { fixed 900; }
+    default-window-height { fixed 600; }
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+// @id=dms-window-opaque @name=DMS Window Opaque
+window-rule {
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    opacity 1.00
+}

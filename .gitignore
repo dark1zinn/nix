@@ -1,2 +1,5 @@
 result
 *.qcow2
+# Backups DMS writes next to the linked niri config.
+modules/users/dark1zin/assets/niri/config.kdl.backup*
+modules/users/dark1zin/assets/niri/config.kdl.dmsbackup*
